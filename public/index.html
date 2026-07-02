@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TSV Schornbach – Social Media Studio</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <h1>🏓 TSV Schornbach – Social Media Studio</h1>
+  <p>Ergebnis eintragen, Foto hochladen, Content-Ideen &amp; Hashtags erhalten – und direkt posten.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>1. Spieldaten</h2>
+    <form id="match-form">
+      <div class="grid">
+        <label>Eigenes Team
+          <input type="text" id="ownTeam" value="TSV Schornbach" required />
+        </label>
+        <label>Gegner
+          <input type="text" id="oppTeam" placeholder="z. B. TTC Waiblingen" required />
+        </label>
+        <label>Eigene Sätze/Punkte
+          <input type="number" id="ownScore" min="0" required />
+        </label>
+        <label>Gegner Sätze/Punkte
+          <input type="number" id="oppScore" min="0" required />
+        </label>
+        <label>Wettbewerb / Liga
+          <input type="text" id="competition" placeholder="z. B. Bezirksliga" />
+        </label>
+        <label>Highlight (optional)
+          <input type="text" id="highlight" placeholder="z. B. Max gewinnt entscheidendes Einzel" />
+        </label>
+      </div>
+
+      <label class="file-label">Spielfoto
+        <input type="file" id="photo" accept="image/*" />
+      </label>
+      <img id="preview" alt="Vorschau" hidden />
+
+      <button type="submit">Content-Ideen &amp; Hashtags generieren</button>
+    </form>
+  </section>
+
+  <section class="card" id="results" hidden>
+    <h2>2. Vorschläge</h2>
+
+    <h3>Captions</h3>
+    <ul id="captions" class="chip-list"></ul>
+
+    <h3>Weitere Content-Ideen</h3>
+    <ul id="ideas" class="idea-list"></ul>
+
+    <h3>Hashtags</h3>
+    <div id="hashtags" class="hashtag-box"></div>
+    <button id="copy-hashtags" type="button">Hashtags kopieren</button>
+  </section>
+
+  <section class="card" id="publish" hidden>
+    <h2>3. Direkt posten</h2>
+    <p class="hint">
+      Erfordert konfigurierte Zugangsdaten in der <code>.env</code> (siehe README). Ohne Konfiguration
+      erhältst du eine Fehlermeldung mit Hinweis, was fehlt.
+    </p>
+    <label>Finale Caption
+      <textarea id="finalCaption" rows="4"></textarea>
+    </label>
+    <div class="button-row">
+      <button id="post-instagram" type="button">📸 Auf Instagram posten</button>
+      <button id="post-facebook" type="button">📘 Auf Facebook posten</button>
+    </div>
+    <p id="publish-status"></p>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

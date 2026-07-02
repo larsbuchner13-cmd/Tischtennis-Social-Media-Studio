@@ -1,0 +1,19 @@
+{
+  "name": "tsv-schornbach-social-media-studio",
+  "version": "1.0.0",
+  "description": "Web-App für den TSV Schornbach (Tischtennis), um Spielergebnisse mit Fotos zu posten, Content-Ideen und Hashtags vorzuschlagen und direkt auf Instagram/Facebook zu veröffentlichen.",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "multer": "^2.0.0",
+    "dotenv": "^16.4.5"
+  }
+}
