@@ -49,6 +49,34 @@ npm start
 
 Die App läuft danach auf http://localhost:3000.
 
+## Live hosten (Deploy über GitHub)
+
+GitHub selbst (z. B. GitHub Pages) kann nur statische Dateien ausliefern – diese App
+braucht aber einen laufenden Node-Server (API-Routen, Foto-Upload, geheime Zugangsdaten
+für Instagram/Facebook). Der einfachste Weg ist daher ein Hosting-Dienst, der sich mit
+deinem GitHub-Repo verbindet und bei jedem Push automatisch neu deployed. Diese App ist
+für **Render.com** vorbereitet (`render.yaml`, kostenloser Tarif):
+
+1. Repo auf GitHub pushen (bereits erledigt für diesen Branch).
+2. Auf https://render.com mit GitHub-Account einloggen und **"New +" → "Blueprint"** wählen.
+3. Das Repo `larsbuchner13-cmd/Tischtennis-Social-Media-Studio` auswählen – Render erkennt
+   die `render.yaml` automatisch und richtet einen Web-Service ein.
+4. Nach dem ersten Deploy im Render-Dashboard unter **Environment** die Variablen ausfüllen:
+   - `PUBLIC_BASE_URL` → die von Render vergebene URL (z. B. `https://tsv-schornbach-social-media-studio.onrender.com`)
+   - `IG_USER_ID`, `IG_ACCESS_TOKEN`, `FB_PAGE_ID`, `FB_PAGE_ACCESS_TOKEN` → siehe Abschnitt oben
+5. Nach dem Speichern startet Render neu – die App ist danach unter der Render-URL erreichbar.
+
+Jeder weitere `git push` auf diesen Branch (bzw. den in Render verbundenen Branch) löst
+automatisch ein neues Deployment aus.
+
+**Hinweis Free-Tier:** Der kostenlose Render-Dienst schläft nach Inaktivität ein und
+braucht beim nächsten Aufruf ein paar Sekunden zum Hochfahren. Außerdem hat der Free-Tier
+keinen dauerhaften Speicher – hochgeladene Fotos bleiben nur bis zum nächsten Neustart/Deploy
+erhalten, was für den Ablauf "Foto hochladen → sofort posten" aber ausreicht.
+
+Alternativen mit demselben Prinzip (GitHub-Repo verbinden, automatisch deployen,
+Umgebungsvariablen für Secrets): Railway.app, Fly.io.
+
 ## Projektstruktur
 
 ```
